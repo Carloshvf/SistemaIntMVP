@@ -10,19 +10,29 @@ info = Info(
     version='1.0.0',
     description='Classifica vinhos como bons ou ruins a partir de características físico-químicas.',
 )
-app = OpenAPI(__name__, info=info)
+app = OpenAPI(
+    __name__,
+    info=info,
+    static_folder='../frontend',
+    static_url_path='/front',
+)
 CORS(app)
 
-documentacao_tag = Tag(name='Documentação', description='Redireciona para a documentação da API.')
+documentacao_tag = Tag(name='Documentação', description='Redirecionamento para o front-end e para a documentação da API.')
 predicao_tag = Tag(name='Predição', description='Classificação da qualidade de vinhos.')
 
 modelo = Modelo()
 
 @app.get('/', tags=[documentacao_tag])
 def home():
+    """Redireciona para a página inicial do front-end."""
+    return redirect('/front/index.html')
+
+
+@app.get('/docs', tags=[documentacao_tag])
+def docs():
     """Redireciona para a página de documentação da API."""
     return redirect('/openapi')
-
 
 @app.post(
     '/predicao',
