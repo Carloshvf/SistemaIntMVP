@@ -19,12 +19,12 @@ avaliação sensorial feita por especialistas.
 
 ## Entregáveis
 
-| Item                                   | Local                                                                                                                  |
-| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Notebook do modelo (Colab)             | [`notebook/`](notebook/) · [Abrir no Colab](https://colab.research.google.com/drive/1Fk61C5iXyNGOHqIL0Ox3ryVB2l3DSSeI) |
-| Back-end (API Flask + teste do modelo) | [`backend/`](backend/)                                                                                                 |
-| Front-end (HTML, CSS e JavaScript)     | [`frontend/`](frontend/)                                                                                               |
-| Vídeo de apresentação                  | <link ou caminho do vídeo>                                                                                             |
+| Item                                   | Local                                                                                                                                                   |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Notebook do modelo (Colab)             | [`notebook/`](notebook/) · [Abrir no Colab](https://colab.research.google.com/github/Carloshvf/SistemaIntMVP/blob/main/notebook/Wine_Quality_MVP.ipynb) |
+| Back-end (API Flask + teste do modelo) | [`backend/`](backend/)                                                                                                                                  |
+| Front-end (HTML, CSS e JavaScript)     | [`frontend/`](frontend/)                                                                                                                                |
+| Vídeo de apresentação                  | <link ou caminho do vídeo>                                                                                                                              |
 
 ## Estrutura do repositório
 
@@ -86,4 +86,4 @@ e proteção contra XSS) está na seção final do notebook.
 
 ## Autor
 
-<Carlos Humberto Valente Fernandes> — [github.com/Carloshvf](https://github.com/Carloshvf)
+Carlos Humberto Valente Fernandes — [github.com/Carloshvf](https://github.com/Carloshvf)
