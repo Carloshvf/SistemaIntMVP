@@ -1,13 +1,13 @@
 # API de Classificação de Vinhos
 
-Back-end do MVP de Sistemas Inteligentes. A API carrega um modelo de machine learning
+Back-end do MVP de Qualidade de Software, Segurança e Sistemas Inteligentes. A API carrega um modelo de machine learning
 (SVM com padronização, treinado no notebook do projeto) e classifica vinhos como
 **bom** (nota ≥ 6) ou **ruim** (nota < 6) a partir de suas características físico-químicas.
 
 ## Tecnologias
 
 - Python 3.12
-- Flask + flask-openapi3 (documentação Swagger e validação com Pydantic)
+- Flask + flask-openapi3 + flask-openapi3-swagger (documentação Swagger e validação com Pydantic)
 - scikit-learn 1.6.1 / NumPy 2.4.6 (mesmas versões do ambiente de treino no Colab)
 - PyTest
 
@@ -18,7 +18,8 @@ Back-end do MVP de Sistemas Inteligentes. A API carrega um modelo de machine lea
 
 ```
 backend/
-├── app.py              # aplicação Flask e rotas
+├── app.py              # aplicação Flask, rotas e servidor do front-end
+├── pytest.ini          # configuração do PyTest
 ├── model/
 │   ├── modelo.py       # carga do modelo e predição
 │   └── avaliador.py    # cálculo das métricas de desempenho
@@ -27,7 +28,8 @@ backend/
 ├── ml_model/           # arquivo do modelo treinado (.pkl)
 └── tests/
     ├── dados/          # conjunto de teste exportado do notebook
-    └── test_modelo.py  # teste de desempenho do modelo
+    ├── test_modelo.py  # teste de desempenho do modelo
+    └── test_api.py     # testes das rotas da API
 ```
 
 ## Instalação
@@ -45,7 +47,10 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Acesse `http://127.0.0.1:5000` para abrir a documentação Swagger.
+| Endereço                     | Conteúdo                      |
+| ---------------------------- | ----------------------------- |
+| `http://127.0.0.1:5000`      | Front-end da aplicação        |
+| `http://127.0.0.1:5000/docs` | Documentação da API (Swagger) |
 
 ## Rota de predição
 
@@ -74,16 +79,17 @@ Resposta:
 { "classe": 0, "rotulo": "ruim" }
 ```
 
-Entradas com campos ausentes ou valores fora de faixas plausíveis
-(ex.: pH fora de 2,5–4,5) são rejeitadas com status **422**.
+## Testes
 
-## Teste de desempenho do modelo
+Para executar todos os testes:
 
 ```bash
 pytest -v
 ```
 
-O teste avalia o modelo no conjunto de teste (dados não usados no treino) e exige:
+### Teste de desempenho do modelo (`test_modelo.py`)
+
+Avalia o modelo no conjunto de teste (dados não usados no treino) e exige:
 
 | Métrica                 | Mínimo | Obtido |
 | ----------------------- | ------ | ------ |
@@ -94,3 +100,13 @@ O teste avalia o modelo no conjunto de teste (dados não usados no treino) e exi
 Caso o arquivo do modelo seja substituído por uma nova versão, o teste deve ser executado
 antes da implantação. Se qualquer métrica ficar abaixo do mínimo, o teste falha e o novo
 modelo não deve ser implantado.
+
+### Testes da API (`test_api.py`)
+
+Verificam o comportamento das rotas, sem necessidade de iniciar o servidor:
+
+- redirecionamento de `/` para o front-end e de `/docs` para a documentação;
+- predição com dados válidos retorna status 200, com classe e rótulo coerentes;
+- predição com valor fora da faixa ou com campo ausente retorna status 422.
+
+Para executar apenas um dos arquivos: `pytest -v tests/test_modelo.py`
