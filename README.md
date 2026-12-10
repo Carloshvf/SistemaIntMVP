@@ -24,7 +24,7 @@ avaliação sensorial feita por especialistas.
 | Notebook do modelo (Colab)             | [`notebook/`](notebook/) · [Abrir no Colab](https://colab.research.google.com/github/Carloshvf/SistemaIntMVP/blob/main/notebook/Wine_Quality_MVP.ipynb) |
 | Back-end (API Flask + teste do modelo) | [`backend/`](backend/)                                                                                                                                  |
 | Front-end (HTML, CSS e JavaScript)     | [`frontend/`](frontend/)                                                                                                                                |
-| Vídeo de apresentação                  | https://www.loom.com/share/00417eb0b65d4d1e801d224cf726c290                                                                                             |
+| Vídeo de apresentação                  | [Assistir no Loom](https://www.loom.com/share/00417eb0b65d4d1e801d224cf726c290)                                                                         |
 
 ## Estrutura do repositório
 
